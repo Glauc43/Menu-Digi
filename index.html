@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Los Cómicos - Carta Completa</title>
+    <style>
+        :root {
+            --gold: #b8926a;
+            --dark: #1a1a1a;
+            --paper: #fcfaf5;
+            --border: #d4c5b3;
+        }
+
+        body {
+            background-color: #1a1a1a;
+            font-family: 'Georgia', serif;
+            margin: 0;
+            padding: 20px;
+            color: var(--dark);
+        }
+
+        .menu-wrapper {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: var(--paper);
+            padding: 40px;
+            box-shadow: 0 0 40px rgba(0,0,0,0.8);
+            border: 1px solid var(--border);
+        }
+
+        header {
+            text-align: center;
+            border-bottom: 2px double var(--gold);
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+        }
+
+        h1 { font-size: 3rem; margin: 0; text-transform: uppercase; letter-spacing: 4px; }
+
+        .tabs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: none;
+            border: 1px solid var(--gold);
+            padding: 10px 20px;
+            cursor: pointer;
+            font-weight: bold;
+            color: var(--gold);
+            text-transform: uppercase;
+        }
+
+        .tab-btn.active { background-color: var(--gold); color: white; }
+
+        .menu-content { display: none; }
+        .menu-content.active { display: block; }
+
+        .section-title {
+            text-align: center;
+            font-size: 1.3rem;
+            margin: 40px 0 20px;
+            color: #7a634a;
+            text-transform: uppercase;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .dish-container {
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px dashed #ccc;
+        }
+
+        .dish-header { display: flex; justify-content: space-between; align-items: baseline; }
+        .dish-name { font-weight: bold; font-size: 1.15rem; margin: 0; }
+        .price { font-weight: bold; }
+        .dish-desc { font-size: 0.95rem; font-style: italic; color: #555; margin: 5px 0 10px 0; }
+
+        .info-btn {
+            background: none;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            font-size: 0.7rem;
+            padding: 5px 10px;
+            cursor: pointer;
+            text-transform: uppercase;
+            border-radius: 2px;
+        }
+
+        .ingredients-list {
+            display: none;
+            background: #f0ede6;
+            padding: 15px;
+            margin-top: 10px;
+            font-size: 0.85rem;
+            border-left: 4px solid var(--gold);
+        }
+
+        .ingredients-list.show { display: block; }
+
+        footer { text-align: center; margin-top: 50px; font-size: 0.9rem; color: #888; border-top: 1px solid var(--border); padding-top: 20px; }
+    </style>
+</head>
+<body>
+
+<div class="menu-wrapper">
+    <header>
+        <h1>Los Cómicos</h1>
+        <p>Cuina Tradicional i Saludable</p>
+    </header>
+
+    <div class="tabs">
+        <button class="tab-btn active" onclick="showMenu('salut')">Menú Saludable</button>
+        <button class="tab-btn" onclick="showMenu('vega')">Menú Vegà</button>
+        <button class="tab-btn" onclick="showMenu('temporada')">Menú Primavera</button>
+    </div>
+
+    <div id="salut" class="menu-content active">
+        <div class="section-title">Primers Plats</div>
+        <div class="dish-container">
+            <div class="dish-header"><p class="dish-name">Amanida Vitalitat amb Cítrics</p><span class="price">12€</span></div>
+            <p class="dish-desc">Quinoa amb verdures fresques, taronja i aranja.</p>
+            <button class="info-btn" onclick="toggleIng(this)">+ Ingredients</button>
+            <div class="ingredients-list">Quinoa, fulles de kale, taronja, aranja, menta fresca, nous i oli de llima.</div>
+        </div>
+        <div class="dish-container">
+            <div class="dish-header"><p class="dish-name">Crema de Carbassa i Gingebre</p><span class="price">10€</span></div>
+            <p class="dish-desc">Suau textura amb espuma de llet d'ametlla.</p>
+            <button class="info-btn" onclick="toggleIng(this)">+ Ingredients</button>
+            <div class="ingredients-list">Carbassa rostida, gingebre, ceba dolça, llet d'ametlla i llavors de carbassa.</div>
+        </div>
+        <div class="dish-container">
+            <div class="dish-header"><p class="dish-name">Carpaccio de Remolatxa i Cabra</p><span class="price">14€</span></div>
+            <p class="dish-desc">Laminat de remolatxa amb formatge fresc de proximitat.</p>
+            <button class="info-btn" onclick="toggleIng(this)">+ Ingredients</button>
+            <div class="ingredients-list">Remolatxa cuita, formatge de cabra fresc, pistatxos, ruca i reducció de vinagre.</div>
+        </div>
+
+        <div class="section-title">Segons Plats</div>
+        <div class="dish-container">
+            <div class="dish-header"><p class="dish-name">Salmó al Vapor i Anet</p><span class="price">22€</span></div>
+            <p class="dish-desc">Acompanyat de juliana de verdures tendres.</p>
+            <button class="info-btn" onclick="toggleIng(this)">+ Ingredients</button>
+            <div class="ingredients-list">Salmó salvatge, iogurt natural, anet, llimona, pastanaga i carbassó mini.</div>
+        </div>
+        <div class="dish-container">
+            <div class="dish-header"><p class="dish-name">Pit de Pollastre i Coliflor</p><span class="price">18€</span></div>
+            <p class="dish-desc">Amb puré sedós i espàrrecs verds.</p>
+            <button class="info-btn" onclick="toggleIng(this)">+ Ingredients</button>
+            <div class="ingredients-list">Pollastre de pagès, coliflor, llet descremada, espàrrecs verds i herbes provençals.</div>
+        </div>
+        <div class="dish-container">
+            <div class="dish-header"><p class="dish-name">Broquetes de Tofu Marinat</p><span class="price">16€</span></div>
+            <p class="dish-desc">Daus de tofu amb arròs integral i verdures.</p>
+            <button class="info-btn" onclick="toggleIng(this)">+ Ingredients</button>
+            <div class="ingredients-list">Tofu ferm, salsa de soja, arròs integral, pebrot vermell, ceba i carbassó.</div>
+        </div>
+    </div>
+
+    <div id="vega" class="menu-content">
+        <div class="section-title">Primers Plats</div>
+        <div class="dish-container">
+            <div class="dish-header"><p class="dish-name">Crema d'Alvocat i Cogombre</p><span class="price">11€</span></div>
+            <p class="dish-desc">Refrescant amb topping de sèsam torrat.</p>
+            <button class="info-btn" onclick="toggleIng(this)">+ Ingredients</button>
+            <div class="ingredients-list">Alvocat madur, cogombre fresc, llima, cibulet i sèsam negre.</div>
+        </div>
+        <div class="dish-container">
+            <div class="dish-header"><p class="dish-name">Tàrtar de Tomàquet i Nori</p><span class="price">13€</span></div>
+            <p class="dish-desc">Amb alcaparres i un toc de mostassa.</p>
+            <button class="info-btn" onclick="toggleIng(this)">+ Ingredients</button>
+            <div class="ingredients-list">Tomàquet de l'hort, alga nori picada, alcaparres, ceba lila i mostassa antiga.</div>
+        </div>
+        <div class="dish-container">
+            <div class="dish-header"><p class="dish-name">Amanida de Llenties Beluga</p><span class="price">12€</span></div>
+            <p class="dish-desc">Verdures rostides al forn amb vinagreta de Mòdena.</p>
+            <button class="info-btn" onclick="toggleIng(this)">+ Ingredients</button>
+            <div class="ingredients-list">Llenties negres, pebrot, pastanaga, ceba rostida i vinagre de Mòdena.</div>
+        </div>
+
+        <div class="section-title">Segons Plats</div>
+        <div class="dish-container">
+            <div class="dish-header"><p class="dish-name">Heura a la Planxa i Patates</p><span class="price">19€</span></div>
+            <p class="dish-desc">Amb patates panadera i allioli de romaní.</p>
+            <button class="info-btn" onclick="toggleIng(this)">+ Ingredients</button>
+            <div class="ingredients-list">Proteïna vegetal (Heura), patates, all, oli d'oliva i romaní fresc.</div>
+        </div>
+        <div class="dish-container">
+            <div class="dish-header"><p class="dish-name">Tempeh Marinat amb Bolets</p><span class="price">20€</span></div>
+            <p class="dish-desc">Amb puré de pastanaga i salsa de bosc.</p>
+            <button class="info-btn" onclick="toggleIng(this)">+ Ingredients</button>
+            <div class="ingredients-list">Tempeh de soja, barreja de bolets, pastanaga, llet de coco i herbes.</div>
+        </div>
+        <div class="dish-container">
+            <div class="dish-header"><p class="dish-name">Mandonguilles de Llenties</p><span class="price">17€</span></div>
+            <p class="dish-desc">Salsa de tomàquet casolana i espaguetis de carbassó.</p>
+            <button class="info-btn" onclick="toggleIng(this)">+ Ingredients</button>
+            <div class="ingredients-list">Llenties, xampinyons, pa ratllat vegetal, tomàquet i carabassó.</div>
+        </div>
+    </div>
+
+    <div id="temporada" class="menu-content">
+        <div class="section-title">Primers Plats</div>
+        <div class="dish-container">
+            <div class="dish-header"><p class="dish-name">Amanida de Flors de Primavera</p><span class="price">15€</span></div>
+            <p class="dish-desc">Formatge fresc, maduixes i flors comestibles.</p>
+            <button class="info-btn" onclick="toggleIng(this)">+ Ingredients</button>
+            <div class="ingredients-list">Flors comestibles, maduixes, formatge mató, mix de brots i vinagre de poma.</div>
+        </div>
+        <div class="dish-container">
+            <div class="dish-header"><p class="dish-name">Sopa Freda d'Espàrrecs Verds</p><span class="price">12€</span></div>
+            <p class="dish-desc">Amb broqueta de xerri i alfàbrega.</p>
+            <button class="info-btn" onclick="toggleIng(this)">+ Ingredients</button>
+            <div class="ingredients-list">Espàrrecs verds tendres, ceba blanca, oli d'oliva i tomàquets cherry.</div>
+        </div>
+        <div class="dish-container">
+            <div class="dish-header"><p class="dish-name">Pèsols Ofegats a la Catalana</p><span class="price">16€</span></div>
+            <p class="dish-desc">Amb botifarra negra i un toc de menta fresca.</p>
+            <button class="info-btn" onclick="toggleIng(this)">+ Ingredients</button>
+            <div class="ingredients-list">Pèsols del Maresme, botifarra negra, ceba de Figueres, all i menta.</div>
+        </div>
+
+        <div class="section-title">Segons Plats</div>
+        <div class="dish-container">
+            <div class="dish-header"><p class="dish-name">Arròs Cremós amb Carxofes</p><span class="price">24€</span></div>
+            <p class="dish-desc">Amb gambes fresques i pèsols de temporada.</p>
+            <button class="info-btn" onclick="toggleIng(this)">+ Ingredients</button>
+            <div class="ingredients-list">Arròs bomba, carxofes, gambes, brou de peix, all i pebre vermell.</div>
+        </div>
+        <div class="dish-container">
+            <div class="dish-header"><p class="dish-name">Bacallà amb Samfaina Tendres</p><span class="price">23€</span></div>
+            <p class="dish-desc">Llom de bacallà gratinat amb allioli de l'hort.</p>
+            <button class="info-btn" onclick="toggleIng(this)">+ Ingredients</button>
+            <div class="ingredients-list">Bacallà dessalat, pebrot, carbassó, tomàquet, all i oli d'oliva.</div>
+        </div>
+        <div class="dish-container">
+            <div class="dish-header"><p class="dish-name">Cuixa d'Ànec amb Bolets</p><span class="price">21€</span></div>
+            <p class="dish-desc">Confitat amb parmentier de patata.</p>
+            <button class="info-btn" onclick="toggleIng(this)">+ Ingredients</button>
+            <div class="ingredients-list">Cuixa d'ànec, bolets de primavera, patates, mantega i sal de Maldon.</div>
+        </div>
+    </div>
+
+    <footer>
+        <p>Los Cómicos Restaurant &copy; 2026 - Barcelona</p>
+    </footer>
+</div>
+
+<script>
+    function showMenu(id) {
+        document.querySelectorAll('.menu-content').forEach(c => c.classList.remove('active'));
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+        event.currentTarget.classList.add('active');
+    }
+    function toggleIng(btn) {
+        const list = btn.nextElementSibling;
+        list.classList.toggle('show');
+        btn.textContent = list.classList.contains('show') ? "- Amagar" : "+ Ingredients";
+    }
+</script>
+
+</body>
+</html>
